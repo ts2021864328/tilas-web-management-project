@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itheima.mapper.ClazzMapper">
+    <!--    动态sql,如果name不为空，则拼接name条件... 这样前端就可以根据其中一条条件来进行查询，而不用提供所有条件 -->
+<select id="list" resultType="com.itheima.pojo.Clazz" >
+    select c.* ,
+           e.name masterName  <!-- 把e.name命名成masterName有必要，这样前端页面才会展示各个班级的班主任的名字 -->
+    from clazz c left join emp e on c.master_id = e.id
+    <where>
+        <if test="name != null and name != ''">
+            c.name like concat('%',#{name},'%') <!--查找所有包含用户输入的关键字的课-->
+        </if>
+        <if  test="begin != null and end != null">
+            and c.end_date between #{begin} and #{end} <!--查找所有结课时间是在用户输入的begin 和 end之间的课-->
+        </if>
+
+    </where>
+
+
+</select>
+
+
+
+    <update id="update">
+        update clazz
+        <set>
+            <if test="name !=null and name != ''"> name = #{name},</if>
+            <if test="room != null and room != ''"> room = #{room},</if>
+            <if test="beginDate !=null"> begin_date = #{beginDate},</if>
+            <if test="endDate !=null"> end_date = #{endDate},</if>
+            <if test="masterId !=null"> master_id = #{masterId},</if>
+            <if test="subject !=null"> subject = #{subject},</if>
+            <if test="updateTime !=null">update_time = #{updateTime}</if>
+        </set>
+        where id = #{id}
+    </update>
+
+
+
+
+</mapper>

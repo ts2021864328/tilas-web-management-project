@@ -1,0 +1,31 @@
+#配置数据库的连接信息
+spring:
+  application:
+    name: tilas-web-management
+  #数据库的连接信息--------------------------
+  datasource:
+    url: jdbc:mysql://localhost:3306/tilas
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 1234
+
+  #文件上传配置信息，设置最大上传文件大小--------------------------
+  servlet:
+    multipart:
+      max-file-size: 10MB #最大单个文件大小
+      max-request-size: 100MB #最大请求大小（一次请求可以上传多个文件）
+
+  #mybatis的配置信息-------------------------
+
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true #开启驼峰命名映射, 要求(xxx_adc->xxxAbc)
+                                       #由于在数据库里的字段名是update_time，但是实体类里field是updateTime(驼峰) 所以不一致
+                                       #这个能让数据库字段映射到实体类里，数据传输到前端才正常，否则显示null。
+                                      #像其他的如id, name在数据库里和实体类都是写的一样的，所以bybatis会自动封装，不会有问题
+  #配置事务管理日志级别
+  logging:
+    level:
+      org.springframework.jdbc.support.JdbcTransactionManager: debug
+
